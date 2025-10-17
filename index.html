@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パスワード入力画面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+            font-size: 24px;
+            display: none;
+        }
+        .hidden {
+            display: none;
+        }
+        #redText {
+            color: red;
+            font-size: 32px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="mainContent">
+        <h1>パスワード入力画面</h1>
+        <input type="text" id="codeInput" placeholder="コードを入力">
+        <button id="submitButton">送信</button>
+        <div id="message" class="error"></div>
+    </div>
+    
+    <div id="redText"></div>
+
+
+    <script>
+        const correctCode = "q2R9uTk4vX";  // パスワード変更
+        const button = document.getElementById("submitButton");
+        const message = document.getElementById("message");
+        const inputField = document.getElementById("codeInput");
+        const mainContent = document.getElementById("mainContent");
+        const redText = document.getElementById("redText");
+
+
+        button.addEventListener("click", checkCode);
+        inputField.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkCode();
+            }
+        });
+
+
+        function checkCode() {
+            const userInput = inputField.value;
+            if (userInput === correctCode) {
+                message.style.color = "green";
+                message.textContent = "正しいコードです！ああ、あと2秒で移動します...";
+                message.style.display = "block";
+                setTimeout(() => {
+                    window.location.href = "next-step.html"; // 次のページに遷移
+                }, 2000);
+            } else {
+                // 全てを消す
+                mainContent.classList.add("hidden");
+                redText.style.display = "block";
+                redText.textContent = "あなたは大きな間違いを犯した";
+                redText.style.opacity = 1;
+
+
+                setTimeout(() => {
+                    redText.style.opacity = 0;
+                }, 1000); // 1秒後にフェードアウト
+
+
+                setTimeout(() => {
+                    redText.textContent = "お ま え の う し ろ";
+                    redText.style.opacity = 1;
+                }, 2000); // 2秒後に新しいメッセージ
+
+
+                setTimeout(() => {
+                    redText.style.opacity = 0;
+                }, 3000); // 3秒後にフェードアウト
+
+
+                setTimeout(() => {
+                    window.close();  // タブを閉じる
+                }, 4000); // 4秒後にタブを閉じる
+            }
+        }
+    </script>
+</body>
+</html>

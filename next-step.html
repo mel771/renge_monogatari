@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>次のステップ</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: white; /* 最初の背景は白 */
+            flex-direction: column;
+            text-align: center;
+        }
+        #secretImage {
+            width: 80%; /* 画像の幅 */
+            max-width: 600px; /* 最大幅を設定 */
+            display: none; /* 初期状態では非表示 */
+            opacity: 0; /* 初期状態は透明 */
+            transition: opacity 2s; /* 2秒かけて濃くなるアニメーション */
+        }
+        #gameOverText {
+            font-size: 48px;
+            font-weight: bold;
+            color: red; /* 明るい赤色 */
+            opacity: 0; /* 初期状態は透明 */
+            transition: opacity 3s; /* 3秒かけて濃くなるアニメーション */
+        }
+        p {
+            color: white; /* テキストの色 */
+            opacity: 0; /* 初期状態は透明 */
+            transition: opacity 3s; /* 3秒かけて濃くなるアニメーション */
+        }
+    </style>
+</head>
+<body>
+    <img id="secretImage" src="your-image.png" alt="秘密の画像"> <!-- 画像の追加 -->
+    
+    <h1 id="gameOverText">GAME OVER</h1>
+    <p id="gameOverMessage">あなたはおにぎりに襲われてしまった！</p>
+
+
+    <script>
+        // ページを移動して0.5秒後に画像を表示
+        setTimeout(() => {
+            document.body.style.backgroundColor = "white"; // 背景を白に
+            const secretImage = document.getElementById("secretImage");
+            secretImage.style.display = "block"; // 画像を表示
+            secretImage.style.opacity = 1; // 2秒かけて濃くなる
+
+
+            // 2秒後に画像を非表示
+            setTimeout(() => {
+                secretImage.style.display = "none"; // 画像を非表示
+                document.body.style.backgroundColor = "black"; // 背景を黒に
+
+
+                // GAME OVERの文字を3秒後に表示
+                setTimeout(() => {
+                    document.getElementById("gameOverText").style.opacity = 1; // 明るい赤い文字を表示
+
+
+                    // 4秒後にメッセージを表示
+                    setTimeout(() => {
+                        document.getElementById("gameOverMessage").style.opacity = 1; // メッセージを表示
+                    }, 3000); // GAME OVERの表示から3秒後
+                }, 1000); // 画像の非表示から1秒後
+            }, 2000); // 画像の表示から2秒後
+        }, 500); // ページ移動から0.5秒後
+    </script>
+</body>
+</html>
